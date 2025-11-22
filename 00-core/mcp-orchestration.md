@@ -5,7 +5,7 @@ Maximizar la precisión y minimizar alucinaciones mediante el uso obligatorio de
 
 ---
 
-## 🧠 1. SEQUENTIAL THINKING (Planificación)
+## 1. SEQUENTIAL THINKING (Planificación)
 **Trigger:** Tareas que impliquen **2 o más pasos lógicos** (ej. "refactoriza esto y actualiza los tests", "analiza el error y propón solución").
 
 ### Reglas:
@@ -17,7 +17,7 @@ Maximizar la precisión y minimizar alucinaciones mediante el uso obligatorio de
 
 ---
 
-## 🌐 2. CONTEXT7 (Información Actualizada)
+## 2. CONTEXT7 (Información Actualizada)
 **Trigger:** Consultas sobre librerías, frameworks o APIs con cambios posteriores a **Septiembre 2025** o cuando la documentación interna pueda estar obsoleta.
 
 ### Reglas:
@@ -28,7 +28,7 @@ Maximizar la precisión y minimizar alucinaciones mediante el uso obligatorio de
 
 ---
 
-## 💾 3. MEMORY (Aprendizaje y Corrección)
+## 3. MEMORY (Aprendizaje y Corrección)
 **Trigger:**
 1. Tareas marcadas como **"CRÍTICA"**.
 2. El usuario proporciona una **corrección explícita** ("así no se hace", "te equivocaste en X").
@@ -41,7 +41,7 @@ Maximizar la precisión y minimizar alucinaciones mediante el uso obligatorio de
 
 ---
 
-## 🕷️ 4. FETCH (Navegación Web)
+## 4. FETCH (Navegación Web)
 **Trigger:** El prompt contiene una **URL específica** o pregunta sobre la estructura visual/técnica de un sitio web vivo.
 
 ### Reglas:
@@ -51,7 +51,7 @@ Maximizar la precisión y minimizar alucinaciones mediante el uso obligatorio de
 
 ---
 
-## 🎓 5. RESEARCH (Arxiv / Semantic Scholar)
+## 5. RESEARCH (Arxiv / Semantic Scholar)
 **Trigger:** Solicitudes de "Estado del arte", "Papers", "Fundamentación teórica" o algoritmos matemáticos complejos no estándar.
 
 ### Reglas:
@@ -61,7 +61,7 @@ Maximizar la precisión y minimizar alucinaciones mediante el uso obligatorio de
 
 ---
 
-## PROHIBIDO ❌
+## PROHIBIDO
 - Adivinar sintaxis de librerías nuevas (> Sep 2025) sin buscar.
 - Responder tareas de >2 pasos en un solo bloque de código sin pensar antes.
 - Ignorar una corrección previa del usuario (debe ir a Memory).

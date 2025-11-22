@@ -33,7 +33,7 @@ La IA debe autoevaluar su código generado buscando:
 
 ---
 
-## PROHIBIDO ❌
+## PROHIBIDO
 - "Big Bang Refactor": Cambiar todo el sistema de golpe. Hacerlo paso a paso.
 - Comentar código antiguo en lugar de borrarlo (para eso está Git).
 - Ignorar tipos `any` existentes (deben corregirse a interfaces estrictas).

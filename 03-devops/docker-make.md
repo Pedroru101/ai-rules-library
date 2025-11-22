@@ -1,72 +1,82 @@
-Reglas DevOps: Docker + Make + Cache Management
-Stack: Docker | Docker Compose | Makefile | Linux/Unix Shell
-ESTRUCTURA
-raiz/ docker/ Dockerfile.dev # Hot Reload + Debug Dockerfile.prod # Multi-stage + Alpine docker-compose.yml # Base + Dev config docker-compose.prod.yml # Overrides Producción Makefile # Orquestador comandos .dockerignore # Ignorar node_modules/.git
+# Reglas DevOps: Docker + Make + Cache Management
 
-REGLAS OBLIGATORIAS
-Estrategia de Imágenes
-Dev: Imagen base completa (ej. node:20). Mapeo de volúmenes bidireccional (Host ↔ Container) para Hot Reload.
+## Stack: Docker | Docker Compose | Makefile | Linux/Unix Shell
 
-Prod: Multi-stage build.
+---
 
-Builder: Instala deps y compila.
+## ESTRUCTURA
 
-Runner: Alpine, solo copia /dist y node_modules de producción.
+```
+raiz/
+  docker/
+    Dockerfile.dev          # Hot Reload + Debug
+    Dockerfile.prod         # Multi-stage + Alpine
+  docker-compose.yml        # Base + Dev config
+  docker-compose.prod.yml   # Overrides Producción
+  Makefile                  # Orquestador comandos
+  .dockerignore             # Ignorar node_modules/.git
+```
 
-Cache Layering: Copiar package.json antes del código fuente.
+---
 
-Makefile & Comandos
-Nombres cortos (dev, prod, nuke).
+## REGLAS OBLIGATORIAS
 
-Regla de Oro: Cada comando de rebuild debe aceptar forzado de limpieza (--no-cache).
+### Estrategia de Imágenes
 
-Uso de @ para silenciar el echo de comandos en terminal.
+- **Dev**: Imagen base completa (ej. `node:20`). Mapeo de volúmenes bidireccional (Host ↔ Container) para Hot Reload.
+- **Prod**: Multi-stage build.
+  - **Builder**: Instala deps y compila.
+  - **Runner**: Alpine, solo copia `/dist` y `node_modules` de producción.
+- **Cache Layering**: Copiar `package.json` antes del código fuente.
 
-Gestión de Caché (Rebuilds)
-Dev Rebuild: Debe eliminar contenedores huérfanos.
+### Makefile & Comandos
 
-Hard Rebuild (Nuke):
+- Nombres cortos (`dev`, `prod`, `nuke`).
+- **Regla de Oro**: Cada comando de rebuild debe aceptar forzado de limpieza (`--no-cache`).
+- Uso de `@` para silenciar el echo de comandos en terminal.
 
-Bajar contenedores.
+### Gestión de Caché (Rebuilds)
 
-Borrar volúmenes (opcional/confirmar).
+- **Dev Rebuild**: Debe eliminar contenedores huérfanos.
+- **Hard Rebuild (Nuke)**:
+  - Bajar contenedores.
+  - Borrar volúmenes (opcional/confirmar).
+  - `build --no-cache`.
+  - `system prune` (limpieza de dangling images).
 
-build --no-cache.
+### Host Reload (Desarrollo)
 
-system prune (limpieza de dangling images).
+- **NestJS**: Flag `--watch` activo en `package.json`.
+- **React/Vite**: Polling habilitado si estás en Windows/WSL (`usePolling: true`).
+- **Volumen**: `- ./src:/app/src` obligatorio.
 
-Host Reload (Desarrollo)
-NestJS: Flag --watch activo en package.json.
+---
 
-React/Vite: Polling habilitado si estás en Windows/WSL (usePolling: true).
+## PROHIBIDO
 
-Volumen: - ./src:/app/src obligatorio.
+- Copiar `node_modules` del host al contenedor.
+- Usar `latest` en producción (fijar versiones SHA o tags).
+- Ejecutar como root en producción (usar usuario `node`).
+- Dejar imágenes "dangling" (`<none>`) acumulándose tras rebuilds.
+- Emojis en Makefile.
 
-PROHIBIDO ❌
-Copiar node_modules del host al contenedor.
+---
 
-Usar latest en producción (fijar versiones SHA o tags).
+## CHECKLIST
 
-Ejecutar como root en producción (usar usuario node).
+- [ ] .dockerignore configurado
+- [ ] Multi-stage en Prod
+- [ ] Volúmenes para Hot Reload
+- [ ] Comando 'nuke' implementado
+- [ ] Usuario no-root en Prod
 
-Dejar imágenes "dangling" (<none>) acumulándose tras rebuilds.
+---
 
-Emojis en Makefile.
+## EJEMPLO (Makefile & Docker)
 
-CHECKLIST
-[ ] .dockerignore configurado
+### Makefile
 
-[ ] Multi-stage en Prod
-
-[ ] Volumenes para Hot Reload
-
-[ ] Comando 'nuke' implementado
-
-[ ] Usuario no-root en Prod
-
-EJEMPLO (Makefile & Docker)
-Makefile
-
+```makefile
 # Makefile
 .PHONY: dev prod stop nuke logs shell
 
@@ -98,7 +108,7 @@ stop:
 # ELIMINACION TOTAL (The Nuke)
 # Borra contenedores, redes, cache de build y modulos huerfanos
 nuke:
-	@echo "☢️  EJECUTANDO LIMPIEZA PROFUNDA..."
+	@echo "EJECUTANDO LIMPIEZA PROFUNDA..."
 	docker-compose down -v --remove-orphans
 	docker system prune -f
 	docker builder prune -f
@@ -110,9 +120,11 @@ logs:
 
 shell:
 	docker-compose exec app /bin/sh
-Ejemplo Dockerfile.prod (Multi-stage)
-Dockerfile
+```
 
+### Ejemplo Dockerfile.prod (Multi-stage)
+
+```dockerfile
 # Stage 1: Build
 FROM node:20-alpine AS builder
 WORKDIR /app
@@ -132,3 +144,4 @@ COPY --from=builder --chown=node:node /app/node_modules ./node_modules
 COPY --from=builder --chown=node:node /app/package.json ./
 
 CMD ["node", "dist/main"]
+```

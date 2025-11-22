@@ -47,7 +47,7 @@ src/modulo/
 
 ---
 
-## PROHIBIDO ❌
+## PROHIBIDO
 - N+1 Queries (Usar DataLoader).
 - Exponer IDs internos secuenciales (usar UUID).
 - Mutations sin DTOs de entrada.

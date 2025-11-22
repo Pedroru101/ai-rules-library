@@ -61,7 +61,7 @@ src/modulo/
 
 ---
 
-## PROHIBIDO ❌
+## PROHIBIDO
 - Lazy loading en loops (N+1).
 - Queries sin filtros/índices.
 - Hard delete (usar soft delete).

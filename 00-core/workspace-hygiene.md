@@ -32,8 +32,8 @@ Mantener la entropía del proyecto en cero. Estructura de archivos predecible, s
 ### El Vertedero "Utils/Helpers"
 - **PROHIBIDO** crear carpetas genéricas llamadas `utils` o `helpers` o `common` que crecen infinitamente.
 - **Solución**: Buscar un nombre de dominio específico.
-  - ❌ `utils/formatDate.ts`
-  - ✅ `shared/date-formatting/` o mejor, dentro del dominio que lo usa.
+  - MAL: `utils/formatDate.ts`
+  - BIEN: `shared/date-formatting/` o mejor, dentro del dominio que lo usa.
 
 ### Organización de Imports
 - Usar `alias` de TypeScript (`@/domain`, `@/components`).
@@ -45,7 +45,7 @@ Mantener la entropía del proyecto en cero. Estructura de archivos predecible, s
 
 ---
 
-## PROHIBIDO ❌
+## PROHIBIDO
 - Archivos vacíos o con solo comentarios.
 - Carpetas con un solo archivo (a menos que sea arquitectura hexagonal estricta).
 - Mezclar idiomas (inglés/español) en nombres de archivos.

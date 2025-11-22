@@ -54,7 +54,7 @@ src/
 
 ---
 
-## PROHIBIDO ❌
+## PROHIBIDO
 - `useEffect` para llamadas API.
 - Estilos inline (`style={{...}}`).
 - Hardcodear colores HEX (usar config de Tailwind).

@@ -42,7 +42,7 @@ src/
 
 ---
 
-## PROHIBIDO ❌
+## PROHIBIDO
 - Escribir queries `gql` dentro del archivo .tsx.
 - Usar `any` en respuestas (usar tipos generados).
 - Ignorar estados de `loading` y `error`.

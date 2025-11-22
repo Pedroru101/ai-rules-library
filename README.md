@@ -8,6 +8,8 @@ Biblioteca modular de reglas para asistentes de IA en desarrollo de software.
 
 ```
 ai-rules-library/
+├── Plantilla.md              # Plantilla para crear nuevas reglas
+│
 ├── 00-core/                  # SIEMPRE SE INCLUYEN
 │   ├── master-rules.md       # Instrucciones maestras de gestión y código
 │   ├── mcp-orchestration.md  # Reglas de orquestación MCP
@@ -98,3 +100,15 @@ La IA trabaja con probabilidades basadas en tu prompt. **Cuanto más específico
 > - Ejemplo: POST /auth/login retorna { accessToken, refreshToken }"
 
 Más contexto + ejemplos concretos = Mejores resultados.
+
+## Contribuir Nuevas Reglas
+
+Si quieres agregar reglas para un nuevo stack o tecnología:
+
+1. **Usa la plantilla**: Revisa `Plantilla.md` para mantener consistencia
+2. **Sigue el formato**: Todas las reglas deben tener la misma estructura
+3. **Sin emojis**: Mantén el código y las reglas limpias
+4. **Sé específico**: Incluye ejemplos concretos y accionables
+5. **Categoriza correctamente**: Coloca el archivo en la carpeta apropiada (backend/frontend/devops)
+
+La plantilla incluye guías detalladas para cada sección y un checklist de verificación.

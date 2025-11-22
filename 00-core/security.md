@@ -1,75 +1,83 @@
-Reglas de Seguridad Fullstack (OWASP Hardened)
-Stack: Helmet | JWT | Throttler | Class-Validator | CORS
-ESTRUCTURA
-src/ common/ guards/ # Auth & Roles (RBAC) middleware/ # Rate Limit, Logger decorators/ # @CurrentUser, @Roles config/ security.config.ts # CORS, Helmet, Cookie setup
+# Reglas de Seguridad Fullstack (OWASP Hardened)
 
-REGLAS OBLIGATORIAS
-Autenticación & Sesión
-JWT: Access Token (15 min) + Refresh Token (7 días).
+## Stack: Helmet | JWT | Throttler | Class-Validator | CORS
 
-Almacenamiento:
+---
 
-Access Token: Memoria (Frontend).
+## ESTRUCTURA
 
-Refresh Token: Cookie HttpOnly, Secure, SameSite=Strict (Backend set).
+```
+src/
+  common/
+    guards/                 # Auth & Roles (RBAC)
+    middleware/             # Rate Limit, Logger
+    decorators/             # @CurrentUser, @Roles
+  config/
+    security.config.ts      # CORS, Helmet, Cookie setup
+```
 
-Passwords: Bcrypt o Argon2 obligatorios. Mínimo 10 caracteres.
+---
 
-Validación & Sanitización (Backend)
-Input: ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }) global en NestJS. Esto elimina campos no definidos en el DTO.
+## REGLAS OBLIGATORIAS
 
-SQL/NoSQL Injection: Nunca concatenar strings en queries. Usar siempre ORM parameters o Prepared Statements.
+### Autenticación & Sesión
 
-Output: Usar ClassSerializerInterceptor con @Exclude() para ocultar passwords/hashes en respuestas.
+- **JWT**: Access Token (15 min) + Refresh Token (7 días).
+- **Almacenamiento**:
+  - Access Token: Memoria (Frontend).
+  - Refresh Token: Cookie HttpOnly, Secure, SameSite=Strict (Backend set).
+- **Passwords**: Bcrypt o Argon2 obligatorios. Mínimo 10 caracteres.
 
-Protección HTTP & Red
-Headers: helmet() obligatorio en main.ts.
+### Validación & Sanitización (Backend)
 
-CORS: Whitelist estricta de dominios (sin * en producción).
+- **Input**: `ValidationPipe({ whitelist: true, forbidNonWhitelisted: true })` global en NestJS. Esto elimina campos no definidos en el DTO.
+- **SQL/NoSQL Injection**: Nunca concatenar strings en queries. Usar siempre ORM parameters o Prepared Statements.
+- **Output**: Usar `ClassSerializerInterceptor` con `@Exclude()` para ocultar passwords/hashes en respuestas.
 
-Rate Limiting: ThrottlerModule obligatorio para evitar DDoS/Brute Force.
+### Protección HTTP & Red
 
-Frontend (React)
-XSS: Prohibido dangerouslySetInnerHTML salvo excepción justificada y saneada (DOMPurify).
+- **Headers**: `helmet()` obligatorio en main.ts.
+- **CORS**: Whitelist estricta de dominios (sin * en producción).
+- **Rate Limiting**: `ThrottlerModule` obligatorio para evitar DDoS/Brute Force.
 
-Deps: npm audit en CI/CD.
+### Frontend (React)
 
-Redirecciones: Validar que las URL de retorno sean internas/permitidas.
+- **XSS**: Prohibido `dangerouslySetInnerHTML` salvo excepción justificada y saneada (DOMPurify).
+- **Deps**: `npm audit` en CI/CD.
+- **Redirecciones**: Validar que las URL de retorno sean internas/permitidas.
 
-Secretos
-Nunca commitear .env.
+### Secretos
 
-Usar ConfigService (NestJS) para acceder a variables. No process.env directo.
+- Nunca commitear `.env`.
+- Usar `ConfigService` (NestJS) para acceder a variables. No `process.env` directo.
 
-PROHIBIDO ❌
-Logs con datos sensibles (PII, passwords, tokens).
+---
 
-eval() o new Function().
+## PROHIBIDO
 
-CORS con origin: * o credentials: true simultáneos.
+- Logs con datos sensibles (PII, passwords, tokens).
+- `eval()` o `new Function()`.
+- CORS con `origin: *` o `credentials: true` simultáneos.
+- Exponer stack traces en producción (Error 500 genérico).
+- JWT en LocalStorage (vulnerable a XSS).
+- Emojis en código.
 
-Exponer stack traces en producción (Error 500 genérico).
+---
 
-JWT en LocalStorage (vulnerable a XSS).
+## CHECKLIST
 
-Emojis en código.
+- [ ] Helmet activo
+- [ ] Rate Limiting activo
+- [ ] Whitelist en ValidationPipe
+- [ ] Cookies HttpOnly
+- [ ] CORS restringido
+- [ ] Secretos fuera de Git
 
-CHECKLIST
-[ ] Helmet activo
+---
 
-[ ] Rate Limiting activo
+## EJEMPLO
 
-[ ] Whitelist en ValidationPipe
-
-[ ] Cookies HttpOnly
-
-[ ] CORS restringido
-
-[ ] Secretos fuera de Git
-
-EJEMPLO
-TypeScript
-
+```typescript
 // main.ts (Configuración segura base)
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -109,3 +117,4 @@ export class User {
     Object.assign(this, partial);
   }
 }
+```
